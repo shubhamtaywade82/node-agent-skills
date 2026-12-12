@@ -924,9 +924,9 @@ skills:
     path: skills/node-ruby-integration/SKILL.md
     schema_version: 3
     companion_owners:
-      - ruby-agent-skills/rails-node-integration
-      - ruby-agent-skills/rails-action-controller
-      - ruby-agent-skills/rails-active-record
+      - agentic-rails-pack/rails-node-integration
+      - agentic-rails-pack/rails-action-controller
+      - agentic-rails-pack/rails-active-record
 
 # v3 fix: previously this key was `adapters:` and was followed by BOTH a
 # YAML sequence (112 skill-shaped entries) AND a YAML mapping (95 adapter
@@ -1721,8 +1721,8 @@ adapters:
 cross_pack:
   schema_version: 3
   companions:
-    - pack: ruby-agent-skills
-      repo: https://github.com/shubhamtaywade82/ruby-agent-skills
+    - pack: agentic-rails-pack
+      repo: https://github.com/shubhamtaywade82/agentic-rails-pack
       pinned_ref: v1.6.0
       snapshot: data/cross-pack/ruby-agent-skills.snapshot.yml
       seam_skill: node-ruby-integration
@@ -1733,7 +1733,7 @@ cross_pack:
       snapshot: data/cross-pack/react-agent-skills.snapshot.yml
       seam_skill: node-react-integration
       language: typescript
-  # node-agent-skills and ruby-agent-skills share ZERO skill names today
+  # node-agent-skills and agentic-rails-pack share ZERO skill names today
   # (this pack prefixes every skill with `node-`). The registry below is
   # empty by design; cross_pack.name_collisions is the machine-checkable
   # surface that the v3 verifier compares against the actual set intersection.
@@ -1745,8 +1745,8 @@ cross_pack:
         - node-rest-api-design
         - node-postgresql-persistence
         - node-runtime-validation
-      companion_pack: ruby-agent-skills
-      companion_side: ruby-agent-skills/skills/rails-node-integration
+      companion_pack: agentic-rails-pack
+      companion_side: agentic-rails-pack/skills/rails-node-integration
       routing_doc: router/ROUTING.md#node-and-ruby-cross-stack-routing
       eval_cases: evals/cases/api/rails-backend-seam.yml
     - boundary: node-to-react-client

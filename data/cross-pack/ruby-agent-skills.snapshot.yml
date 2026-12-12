@@ -20,7 +20,7 @@
 #      `ruby-`, `react-`, `typescript-`, `agent-`, `stack-`, and a few
 #      other prefixes.
 
-companion_repository: shubhamtaywade82/ruby-agent-skills
+companion_repository: shubhamtaywade82/agentic-rails-pack
 companion_commit: "ad6701a215445beeda8db56e4ddb4ce9c33f2725"  # = tag v1.6.0, the pinned ref (Merge PR #119: MCP ecosystem profiles)
 captured_at: "2026-11-24"
 skills:

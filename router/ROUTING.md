@@ -250,9 +250,9 @@ This pack owns the Node side of the Node ↔ Ruby backend boundary, through `nod
 | BullMQ replacing Sidekiq (or vice versa) | node-ruby-integration | node-queue-engineering | rails-active-job, rails-node-integration |
 | Correlation ID / trace propagation across Node ↔ Rails | node-ruby-integration | node-observability | rails-observability, rails-node-integration |
 | OpenAPI / JSON Schema generated from Rails, consumed by Node | node-ruby-integration | node-openapi, node-runtime-validation | rails-api-integration, rails-node-integration |
-| Rails-only change: controller, model, validation, Rails test | — (not this pack) | — | owning ruby-agent-skills skill |
+| Rails-only change: controller, model, validation, Rails test | — (not this pack) | — | owning agentic-rails-pack skill |
 
-Loading the Rails side: install `ruby-agent-skills` next to this pack (`npx skills add shubhamtaywade82/ruby-agent-skills -a claude-code` or `bash bin/install --agent claude` from a checkout). When it is not installed, finish the Node side and the seam work, then report the Rails-side follow-up and the ruby-agent-skills skill that owns it (`rails-node-integration` for the seam; `rails-action-controller` / `rails-active-record` / etc. for the domain).
+Loading the Rails side: install `ruby-agent-skills` next to this pack (`npx skills add shubhamtaywade82/ruby-agent-skills -a claude-code` or `bash bin/install --agent claude` from a checkout). When it is not installed, finish the Node side and the seam work, then report the Rails-side follow-up and the agentic-rails-pack skill that owns it (`rails-node-integration` for the seam; `rails-action-controller` / `rails-active-record` / etc. for the domain).
 
 ### Cross-pack collision status
 

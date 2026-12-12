@@ -137,9 +137,9 @@ test("routeCrossPack surfaces companion_owners of the overall primary", async ()
   // its declared companion_owners must be surfaced verbatim.
   const declared = {
     "node-ruby-integration": [
-      "ruby-agent-skills/rails-node-integration",
-      "ruby-agent-skills/rails-action-controller",
-      "ruby-agent-skills/rails-active-record",
+      "agentic-rails-pack/rails-node-integration",
+      "agentic-rails-pack/rails-action-controller",
+      "agentic-rails-pack/rails-active-record",
     ],
     "node-react-integration": [
       "react-agent-skills/browser-authentication",

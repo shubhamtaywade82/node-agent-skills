@@ -111,7 +111,7 @@ Both servers expose `route_cross_pack`, which routes a prompt across every insta
 }
 ```
 
-The `file` argument enables language-aware scoring: skills whose language matches the file's extension are boosted (x2) and non-matching skills are demoted (x0.5), so `app/models/order.rb` routes to `ruby-agent-skills/rails-active-record` while `src/order.ts` routes to `node-agent-skills/node-postgresql-persistence` for the same prompt. When the task crosses a pack boundary, the response's `seam` field names both sides to load:
+The `file` argument enables language-aware scoring: skills whose language matches the file's extension are boosted (x2) and non-matching skills are demoted (x0.5), so `app/models/order.rb` routes to `agentic-rails-pack/rails-active-record` while `src/order.ts` routes to `node-agent-skills/node-postgresql-persistence` for the same prompt. When the task crosses a pack boundary, the response's `seam` field names both sides to load:
 
 ```json
 {
@@ -144,7 +144,7 @@ npx skills add shubhamtaywade82/react-agent-skills -a claude-code
 After installing, run the cross-pack verifier (shipped with each pack as of v3):
 
 ```bash
-# From the ruby-agent-skills checkout:
+# From the agentic-rails-pack checkout:
 ruby bin/cross-pack-verify --root ~/.claude/skills --companions ~/.claude/skills
 
 # From the node-agent-skills checkout:
@@ -186,12 +186,12 @@ For the ruby pack without its MCP server registered, the agent reads `skill-mani
 
 ## Per-pack quick-start
 
-### ruby-agent-skills
+### agentic-rails-pack
 
 ```bash
 # Clone & install (user scope)
-git clone https://github.com/shubhamtaywade82/ruby-agent-skills
-cd ruby-agent-skills
+git clone https://github.com/shubhamtaywade82/agentic-rails-pack
+cd agentic-rails-pack
 bash bin/install --agent claude                 # installs to ~/.claude/skills/
 
 # Verify

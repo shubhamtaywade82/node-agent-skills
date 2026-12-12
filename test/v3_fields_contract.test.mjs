@@ -43,9 +43,9 @@ test("parseManifest returns v3 fields on the node-ruby-integration seam skill", 
   assert.equal(seam.version, "1.0.0");
   assert.equal(seam.schema_version, 3);
   assert.deepEqual(seam.companion_owners, [
-    "ruby-agent-skills/rails-node-integration",
-    "ruby-agent-skills/rails-action-controller",
-    "ruby-agent-skills/rails-active-record",
+    "agentic-rails-pack/rails-node-integration",
+    "agentic-rails-pack/rails-action-controller",
+    "agentic-rails-pack/rails-active-record",
   ]);
 });
 
@@ -104,13 +104,13 @@ test("parseCrossPackSection returns companions and seam contracts", () => {
   assert.ok(crossPack);
   assert.equal(crossPack.schema_version, 3);
   const packs = crossPack.companions.map((companion) => companion.pack);
-  assert.ok(packs.includes("ruby-agent-skills"));
+  assert.ok(packs.includes("agentic-rails-pack"));
   assert.ok(packs.includes("react-agent-skills"));
   const nodeSeam = crossPack.seam_contracts.find(
     (seam) => seam.boundary === "node-to-ruby-backend",
   );
   assert.equal(nodeSeam.primary_in_this_pack, "node-ruby-integration");
-  assert.equal(nodeSeam.companion_side, "ruby-agent-skills/skills/rails-node-integration");
+  assert.equal(nodeSeam.companion_side, "agentic-rails-pack/skills/rails-node-integration");
   assert.deepEqual(nodeSeam.secondary_in_this_pack, [
     "node-rest-api-design",
     "node-postgresql-persistence",
