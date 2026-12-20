@@ -6,7 +6,10 @@ pack:
   name: node-agent-skills
   language: TypeScript
   # Kit stack ids (agentic-sdlc-kit `kit inspect`) this pack serves; work routing reads it.
-  stacks: [node, node-typescript]
+  # react-typescript and nextjs are listed so a fullstack React or Next.js repository (one that
+  # runs a Node server) keeps this pack's backend skills once the Kit stops labelling browser-UI
+  # projects node-typescript (ADR-0053). The yields_to rule below decides for those stacks.
+  stacks: [node, node-typescript, react-typescript, nextjs]
   # On a React or Next.js repository (where `node-typescript` only means the TypeScript
   # toolchain) this pack steps aside for react-agent-skills, unless the repository runs
   # a Node server. Read by agentic-sdlc-kit work routing (ADR-0052); the evidence rule
