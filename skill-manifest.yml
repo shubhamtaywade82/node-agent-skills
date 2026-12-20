@@ -7,6 +7,16 @@ pack:
   language: TypeScript
   # Kit stack ids (agentic-sdlc-kit `kit inspect`) this pack serves; work routing reads it.
   stacks: [node, node-typescript]
+  # On a React or Next.js repository (where `node-typescript` only means the TypeScript
+  # toolchain) this pack steps aside for react-agent-skills, unless the repository runs
+  # a Node server. Read by agentic-sdlc-kit work routing (ADR-0052); the evidence rule
+  # uses the Kit stack-pack grammar (exists / fileMatches / jsonHasKey / allOf / anyOf).
+  yields_to:
+    stacks: [react-typescript, nextjs]
+    unless:
+      fileMatches:
+        path: package.json
+        pattern: '"(express|fastify|koa|hono|@nestjs/core|@hapi/hapi|restify|@trpc/server|apollo-server|@apollo/server)"\s*:'
   runtime: Node.js
   homepage: https://github.com/shubhamtaywade82/node-agent-skills
   license: MIT
