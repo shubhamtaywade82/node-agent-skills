@@ -5,6 +5,18 @@ version: 1
 pack:
   name: node-agent-skills
   language: TypeScript
+  # Kit stack ids (agentic-sdlc-kit `kit inspect`) this pack serves; work routing reads it.
+  stacks: [node, node-typescript]
+  # On a React or Next.js repository (where `node-typescript` only means the TypeScript
+  # toolchain) this pack steps aside for react-agent-skills, unless the repository runs
+  # a Node server. Read by agentic-sdlc-kit work routing (ADR-0052); the evidence rule
+  # uses the Kit stack-pack grammar (exists / fileMatches / jsonHasKey / allOf / anyOf).
+  yields_to:
+    stacks: [react-typescript, nextjs]
+    unless:
+      fileMatches:
+        path: package.json
+        pattern: '"(express|fastify|koa|hono|@nestjs/core|@hapi/hapi|restify|@trpc/server|apollo-server|@apollo/server)"\s*:'
   runtime: Node.js
   homepage: https://github.com/shubhamtaywade82/node-agent-skills
   license: MIT
@@ -12,6 +24,7 @@ skills:
   - name: node-architecture
     category: architecture
     triggers: [architecture, module boundary, dependency injection, modular monolith, ports and adapters]
+    work_kinds: [architecture-review, design]
     version: 0.1.0
   - name: node-design-patterns
     category: architecture
@@ -56,10 +69,12 @@ skills:
   - name: node-testing
     category: testing
     triggers: [unit test, integration test, API test, contract test, Testcontainers, fuzzing]
+    work_kinds: [test-improve]
     version: 0.1.0
   - name: node-performance
     category: performance
     triggers: [performance, profiling, memory, heap, event loop lag, backpressure, load]
+    work_kinds: [optimize]
     version: 0.1.0
   - name: node-production-runtime
     category: operations
@@ -116,6 +131,7 @@ skills:
   - name: node-migrations
     category: persistence
     triggers: [migration, schema change, expand contract, backfill, DDL, production migration, online DDL, schema rollout, migration plan, upgrade plan]
+    work_kinds: [migrate]
     version: 0.1.0
   - name: node-connection-pooling
     category: persistence
@@ -188,6 +204,7 @@ skills:
   - name: node-incident-engineering
     category: operations
     triggers: [incident, outage, mitigation, root cause, blast radius, runbook]
+    work_kinds: [incident]
     version: 0.1.0
   - name: node-runtime-diagnostics
     category: operations
@@ -196,6 +213,7 @@ skills:
   - name: node-release-engineering
     category: release
     triggers: [release, deployment, canary, artifact promotion, rollback, feature flag]
+    work_kinds: [release]
     version: 0.1.0
   - name: node-configuration
     category: runtime
@@ -312,22 +330,27 @@ skills:
   - name: node-repository-forensics
     category: engineering
     triggers: [repository forensics, codebase discovery, architecture mapping]
+    work_kinds: [explore, explain]
     version: 0.1.0
   - name: node-debugging
     category: engineering
     triggers: [debugging, incident, regression, root cause, failure reproduction]
+    work_kinds: [debug, fix]
     version: 0.1.0
   - name: node-code-review
     category: engineering
     triggers: [code review, PR review, security review, reliability review]
+    work_kinds: [review]
     version: 0.1.0
   - name: node-refactoring
     category: engineering
     triggers: [refactoring, simplification, decoupling, rename, code smell]
+    work_kinds: [refactor]
     version: 0.1.0
   - name: node-dependency-upgrades
     category: engineering
     triggers: [dependency upgrade, package upgrade, major version, migration]
+    work_kinds: [upgrade]
     version: 0.1.0
   - name: node-monorepo-engineering
     category: engineering
@@ -368,6 +391,7 @@ skills:
   - name: node-documentation-engineering
     category: tooling
     triggers: [documentation, README, runbook, API docs, architecture docs]
+    work_kinds: [document]
     version: 0.1.0
   - name: node-developer-experience
     category: engineering
@@ -424,14 +448,17 @@ skills:
   - name: node-legacy-modernization
     category: engineering
     triggers: [legacy modernization, runtime upgrade, technical debt]
+    work_kinds: [migrate, refactor]
     version: 0.1.0
   - name: node-change-impact-analysis
     category: engineering
     triggers: [change impact, dependency graph, consumers, compatibility]
+    work_kinds: [explore, review]
     version: 0.1.0
   - name: node-architecture-decision-records
     category: tooling
     triggers: [ADR, architecture decision, trade-offs, alternatives]
+    work_kinds: [design]
     version: 0.1.0
   - name: node-test-data-management
     category: testing
@@ -440,6 +467,7 @@ skills:
   - name: node-flaky-test-engineering
     category: testing
     triggers: [flaky test, nondeterministic test, timing race]
+    work_kinds: [test-improve]
     version: 0.1.0
   - name: node-test-environment-engineering
     category: testing
@@ -508,6 +536,7 @@ skills:
   - name: node-implementation-planning
     category: tooling
     triggers: [implementation plan, coding plan, backend plan]
+    work_kinds: [design]
     version: 0.1.0
   - name: node-patch-validation
     category: tooling
@@ -592,6 +621,7 @@ skills:
   - name: node-ci-pipeline-engineering
     category: release
     triggers: [CI pipeline, continuous integration, build pipeline, test pipeline]
+    work_kinds: [ci-fix]
     version: 0.1.0
   - name: node-progressive-delivery
     category: release
@@ -608,6 +638,7 @@ skills:
   - name: node-runbook-engineering
     category: operations
     triggers: [runbook, operational procedure, incident runbook, maintenance procedure]
+    work_kinds: [document, incident]
     version: 0.1.0
   - name: node-sli-slo-engineering
     category: operations
@@ -672,6 +703,7 @@ skills:
   - name: node-benchmark-engineering
     category: testing
     triggers: [benchmark, latency benchmark, throughput benchmark, performance regression]
+    work_kinds: [optimize, spike]
     version: 0.1.0
   - name: node-failure-injection-testing
     category: testing
@@ -1020,6 +1052,7 @@ adapter_skills:
   - name: node-runtime-upgrade-planning
     category: runtime
     triggers: [Node runtime upgrade, major version upgrade, runtime migration]
+    work_kinds: [upgrade]
     version: 0.1.0
   - name: node-temp-file-safety
     category: security
@@ -1096,10 +1129,12 @@ adapter_skills:
   - name: node-maintenance-engineering
     category: release
     triggers: [dependency maintenance, runtime upgrade, framework upgrade]
+    work_kinds: [chore, cleanup]
     version: 0.1.0
   - name: node-repository-health
     category: build
     triggers: [repository health, dependency drift, CI health, maintainability]
+    work_kinds: [architecture-review]
     version: 0.1.0
   - name: node-filesystem-safety
     category: security
@@ -1248,6 +1283,7 @@ adapter_skills:
   - name: node-npm-publishing
     category: release
     triggers: [npm publish, package tarball, release package]
+    work_kinds: [release]
     version: 0.1.0
   - name: node-package-provenance
     category: security
